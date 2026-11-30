@@ -90,20 +90,6 @@ const sortOptions: SortOption<ConceptItem>[] = [
       new Date(b.frontmatter.created_date).getTime() -
       new Date(a.frontmatter.created_date).getTime(),
   },
-  {
-    id: "updated-asc",
-    label: "Least Recently Updated",
-    sortFn: (a: ConceptItem, b: ConceptItem) =>
-      new Date(a.frontmatter.updated_date).getTime() -
-      new Date(b.frontmatter.updated_date).getTime(),
-  },
-  {
-    id: "updated-desc",
-    label: "Most Recently Updated",
-    sortFn: (a: ConceptItem, b: ConceptItem) =>
-      new Date(b.frontmatter.updated_date).getTime() -
-      new Date(a.frontmatter.updated_date).getTime(),
-  },
 ];
 
 // ============================================================================
