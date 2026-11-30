@@ -94,7 +94,14 @@ export function useSearch<T>({
         return items;
       }
 
-      const results = miniSearch.search(query.trim());
+      const q = query.trim().toLowerCase();
+      const results = miniSearch.search(q);
+      // Title-prefix matches first, shortest title first ("Sombrero" before "Sombrero doble").
+      // Array.sort is stable, so the minisearch order is kept as the tiebreaker.
+      const title = (r: SearchResult) =>
+        String(r["frontmatter.title"] ?? r.frontmatter?.title ?? "").toLowerCase();
+      const rank = (r: SearchResult) => (title(r).startsWith(q) ? title(r).length : 1e9);
+      results.sort((a, b) => rank(a) - rank(b));
 
       // Map results back to original items, preserving search order
       const resultMap = new Map(
