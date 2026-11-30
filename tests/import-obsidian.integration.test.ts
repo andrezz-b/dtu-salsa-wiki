@@ -76,6 +76,8 @@ describe("Import Obsidian Integration", () => {
         success: () => {},
         skip: () => {},
         deleted: () => {},
+        step: () => {},
+        cmd: () => {},
       },
     };
   });

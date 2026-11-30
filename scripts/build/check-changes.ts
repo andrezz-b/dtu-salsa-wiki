@@ -52,7 +52,7 @@ function getCurrentCommit(cwd: string): string | null {
  * @returns ChangeCheckResult with change status and metadata
  */
 function checkChanges(
-  foldersCheck: string[] = [],
+  foldersCheck: readonly string[] = [],
   obsidianDir = PATHS.OBSIDIAN_DATA,
 ): ChangeCheckResult {
   const obsidianPath = path.resolve(process.cwd(), obsidianDir);
@@ -159,7 +159,7 @@ export function updateCacheWithCurrentCommit(obsidianDir: string): void {
  * Legacy function for backward compatibility.
  * Returns just a boolean like the old API.
  */
-export function hasChanges(foldersCheck: string[] = []): boolean {
+export function hasChanges(foldersCheck: readonly string[] = []): boolean {
   const result = checkChanges(foldersCheck);
   // Automatically update cache for irrelevant changes (preserves old behavior)
   if (!result.hasChanges && result.shouldUpdateCache) {

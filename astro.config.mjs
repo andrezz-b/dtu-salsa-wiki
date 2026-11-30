@@ -2,7 +2,8 @@ import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
-import AstroPWA from "@vite-pwa/astro";
+import { AstroPWAIntegration as AstroPWA } from "@vite-pwa/astro";
+import { unified } from "@astrojs/markdown-remark";
 import { defineConfig, fontProviders } from "astro/config";
 import remarkCollapse from "remark-collapse";
 import remarkToc from "remark-toc";
@@ -12,6 +13,8 @@ import config from "./src/config/config.json";
 export default defineConfig({
   site: config.site.base_url ? config.site.base_url : "http://examplesite.com",
   base: config.site.base_path ? config.site.base_path : "/",
+  // Astro 7 defaults to "jsx", which drops whitespace between inline elements.
+  compressHTML: true,
   trailingSlash: config.site.trailing_slash ? "always" : "never",
   vite: { plugins: [tailwindcss()] },
   prefetch: {
@@ -68,19 +71,21 @@ export default defineConfig({
       }),
   ],
   markdown: {
-    remarkPlugins: [remarkToc, [remarkCollapse, { test: "Table of contents" }]],
+    processor: unified({
+      remarkPlugins: [
+        remarkToc,
+        [remarkCollapse, { test: "Table of contents" }],
+      ],
+    }),
     shikiConfig: { theme: "one-dark-pro", wrap: true },
-    extendDefaultPlugins: true,
   },
-  experimental: {
-    fonts: [
-      {
-        name: "Inter",
-        cssVariable: "--font-primary",
-        provider: fontProviders.fontsource(),
-        subsets: ["latin", "latin-ext"],
-        weights: [400, 500, 600, 700],
-      },
-    ],
-  },
+  fonts: [
+    {
+      name: "Inter",
+      cssVariable: "--font-primary",
+      provider: fontProviders.fontsource(),
+      subsets: ["latin", "latin-ext"],
+      weights: [400, 500, 600, 700],
+    },
+  ],
 });

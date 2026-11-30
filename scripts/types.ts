@@ -21,7 +21,7 @@ export interface BuildConfig {
     /** Environment variable name for CI token */
     TOKEN_ENV_VAR: string;
   };
-  CONTENT_FOLDERS: string[];
+  CONTENT_FOLDERS: readonly string[];
   logger: typeof log;
 }
 
