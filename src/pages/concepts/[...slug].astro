@@ -33,15 +33,8 @@ export async function getStaticPaths() {
 
 const { concept, usedInMoves, usedInConcepts } = Astro.props;
 const { Content } = await render(concept);
-const {
-  title,
-  type,
-  level,
-  video_urls,
-  related_concepts,
-  related_moves,
-  variations,
-} = concept.data;
+const { title, type, level, video_urls, related_concepts, related_moves } =
+  concept.data;
 
 const resolvedRelatedMoves = related_moves
   ? await getEntries(related_moves)
@@ -49,7 +42,6 @@ const resolvedRelatedMoves = related_moves
 const resolvedRelatedConcepts = related_concepts
   ? await getEntries(related_concepts)
   : [];
-const resolvedVariations = variations ? await getEntries(variations) : [];
 ---
 
 <ContentLayout
@@ -68,8 +60,6 @@ const resolvedVariations = variations ? await getEntries(variations) : [];
     usedInMoves: usedInMoves,
     usedInConcepts: usedInConcepts,
   }}
-  variations={resolvedVariations}
-  variationsBasePath="/concepts"
 >
   <Content />
 </ContentLayout>
